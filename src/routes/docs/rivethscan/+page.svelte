@@ -1,81 +1,75 @@
-<script>
-    import { base } from "$app/paths";
-    import DocBody from "../../../ui/DocBody.svelte";
-    import DocImage from "../../../ui/DocImage.svelte";
-	import DocNavLinks from "../../../ui/DocNavLinks.svelte";
-    import DocSubHead from "../../../ui/DocSubHead.svelte";
-    import Info from "../../../ui/Info.svelte";
-
-    let activePageId = 8;
-
-    const PAGES = [
-        { id: 0, name: "What is RivETH?", href: `${base}/docs` },
-        { id: 1, name: "Getting Started", href: `${base}/docs/getting-started` },
-        { id: 2, name: "Writing & Compiling", href: `${base}/docs/compiling` },
-        { id: 3, name: "Interacting", href: `${base}/docs/interacting` },
-        { id: 4, name: "Other Features", href: `${base}/docs/other` },
-        { id: 5, name: "Redeploying a contract", href: `${base}/docs/redeployment` },
-        { id: 6, name: "Debugging", href: `${base}/docs/debugging` },
-        { id: 7, name: "Cross-contract calls", href: `${base}/docs/cross-contract-calls` },
-        { id: 8, name: "RivETHScan", href: `${base}/docs/rivethscan` },
-        { id: 9, name: "Injected Providers", href: `${base}/docs/injected-providers` },
-        { id: 10, name: "Updating RivETH", href: `${base}/docs/update` },
-    ];
+<script lang="ts">
+	import { base } from '$app/paths';
+	import DocBody from '../../../ui/DocBody.svelte';
+	import DocHeader from '../../../ui/DocHeader.svelte';
+	import DocImage from '../../../ui/DocImage.svelte';
+	import DocNavLinks from '../../../ui/DocNavLinks.svelte';
+	import DocSubHead from '../../../ui/DocSubHead.svelte';
+	import Info from '../../../ui/Info.svelte';
 </script>
 
 <section>
-    <div>
-        <DocBody>
-            <DocSubHead>RivETHScan</DocSubHead>
-            <p>
-                <strong>RivETHScan</strong> is the built-in, local block explorer designed specifically for the RivETH toolkit. It provides a real-time visual record of every transaction mined on your local Hardhat node, offering a high-level view that complements the raw logs in your terminal.
-            </p>
+	<DocHeader>RivETHScan Block Explorer</DocHeader>
 
-            <Info type="info">
-                RivETHScan was added in v1.4.0
-            </Info>
+	<DocBody>
+		<p>
+			<strong>RivETHScan</strong> is the built-in local block explorer included with RivETH. It provides
+			a real-time visual record of every block and transaction mined on your local Hardhat node, complementing
+			the raw traces in your terminal.
+		</p>
 
-            <DocImage
-                src="{base}/images/rivethscan-empty.png"
-                caption="RivETHScan initial state waiting for transactions."
-            />
+		<DocImage
+			src="{base}/images/rivethscan-empty.png"
+			caption="RivETHScan initial state listening for local Hardhat transactions."
+		/>
 
-            <DocSubHead>1. Launching the Explorer</DocSubHead>
-            <p>You can access RivETHScan at any time without interrupting your contract interactions. There are two primary ways to launch it in a new tab:</p>
-            <ul class="list-disc ml-6 space-y-2 mb-4">
-                <li><strong>The Menu:</strong> Click the <strong>RivETH Logo</strong> in the center of the navigation bar to open the main menu, then select "Launch Explorer".</li>
-                <li><strong>Keyboard Shortcut:</strong> Press the <kbd class="px-2 py-1 rounded border border-gray-600 text-xs">E</kbd> key while the RivETH window is in focus.</li>
-            </ul>
+		<DocSubHead icon="ph:rocket-launch-bold">1. Launching the Explorer</DocSubHead>
+		<p>Open RivETHScan in a separate tab at any time without interrupting your contract session:</p>
+		<ul class="my-4 list-disc space-y-2 pl-6 text-slate-700 dark:text-slate-300">
+			<li>
+				<strong>Via the Main Menu:</strong> Click the <strong>RivETH Logo</strong> in the navigation
+				bar (or press <kbd>M</kbd>), then select <strong>Launch Explorer</strong>.
+			</li>
+			<li>
+				<strong>Keyboard Shortcut:</strong> Press <kbd>E</kbd> while the RivETH dashboard window is focused.
+			</li>
+		</ul>
 
-            <DocSubHead>2. Real-Time Monitoring</DocSubHead>
-            <p>RivETHScan operates as a passive listener. Once opened, it automatically syncs with the RivETH dashboard. For every transaction you sign and mine:</p>
-            <ul class="list-disc ml-6 space-y-2 mb-4">
-                <li>A new entry is added to the top of the list.</li>
-                <li>The <strong>Block Number</strong>, <strong>Timestamp</strong>, and unique <strong>Block Hash</strong> are captured instantly.</li>
-                <li>The <strong>Transactions</strong> column tracks the number of interactions contained within that specific block.</li>
-            </ul>
+		<DocSubHead icon="ph:pulse-bold">2. Real-Time Monitoring</DocSubHead>
+		<p>
+			RivETHScan runs as a live passive listener synced with your local node. For every mined
+			transaction:
+		</p>
+		<ul class="my-4 list-disc space-y-2 pl-6 text-slate-700 dark:text-slate-300">
+			<li>New blocks appear immediately at the top of the explorer feed.</li>
+			<li>
+				<strong>Block Number</strong>, <strong>Timestamp</strong>, and unique
+				<strong>Block Hash</strong> are captured automatically.
+			</li>
+			<li>
+				The <strong>Transactions</strong> column tracks interactions and deployed contracts included in
+				each block.
+			</li>
+		</ul>
 
-            <DocImage
-                src="{base}/images/rivethscan.png"
-                caption="Live transaction feed in RivETHScan."
-            />
+		<DocImage
+			src="{base}/images/rivethscan.png"
+			caption="Live block and transaction feed inside RivETHScan."
+		/>
 
-            <DocSubHead>3. Decoding Calldata</DocSubHead>
-            <p>Beyond simple logging, RivETHScan helps you verify that your frontend is sending the correct data. By clicking on a transaction and scrolling to the <strong>data</strong> row, you can <strong>Decode</strong> the calldata.</p>
-            <p>This allows you to see the exact function name and the arguments passed to the contract in a human-readable format, making it much easier to debug complex state changes or multi-argument inputs.</p>
+		<DocSubHead icon="ph:code-bold">3. Decoding Calldata</DocSubHead>
+		<p>
+			Click any transaction and scroll to the <strong>data</strong> row to <strong>Decode</strong>
+			its raw calldata. RivETHScan resolves the exact function signature and human-readable arguments
+			passed to the contract, making it straightforward to verify complex multi-argument calls.
+		</p>
 
-            <Info type="info">
-                In the latest release (v1.5.0), RivETHScan focuses on logging trandactions and decoding calldata. Support for event decoding and internal call traces is planned for future updates.
-            </Info>
-        </DocBody>
+		<Info type="info" title="Current Explorer Scope (v1.7.4)">
+			Introduced in v1.4.0 and visually refreshed in v1.7.3, RivETHScan focuses on real-time block
+			monitoring, deployed contract inspection, and calldata decoding. Event decoding and internal
+			call traces are planned for future releases.
+		</Info>
 
-        <DocNavLinks
-            previousHref={activePageId === 0 ? PAGES[activePageId].href : PAGES[activePageId - 1].href}
-            nextHref={activePageId === PAGES.length - 1 ? PAGES[activePageId].href : PAGES[activePageId + 1].href}
-            previousTopic={activePageId === 0 ? '' : `(${PAGES[activePageId - 1].name})`}
-            nextTopic={activePageId === PAGES.length ? '' : `(${PAGES[activePageId + 1].name})`}
-        />
-    </div>
+		<DocNavLinks />
+	</DocBody>
 </section>
-
-<!-- todo: decode calldata image -->

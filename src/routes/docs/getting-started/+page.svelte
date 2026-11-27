@@ -1,85 +1,107 @@
-<script>
-    import DocBody from "../../../ui/DocBody.svelte";
-    import DocHeader from "../../../ui/DocHeader.svelte";
-    import DocList from "../../../ui/DocList.svelte";
-    import DocNavLinks from "../../../ui/DocNavLinks.svelte";
-    import DocSubHead from "../../../ui/DocSubHead.svelte";
-    import Info from "../../../ui/Info.svelte";
-    import { base } from "$app/paths";
-	import DocImage from "../../../ui/DocImage.svelte";
-	import CodeSnippet from "../../../ui/CodeSnippet.svelte";
+<script lang="ts">
+	import { base } from '$app/paths';
+	import CodeSnippet from '../../../ui/CodeSnippet.svelte';
+	import DocBody from '../../../ui/DocBody.svelte';
+	import DocHeader from '../../../ui/DocHeader.svelte';
+	import DocImage from '../../../ui/DocImage.svelte';
+	import DocList from '../../../ui/DocList.svelte';
+	import DocNavLinks from '../../../ui/DocNavLinks.svelte';
+	import DocSubHead from '../../../ui/DocSubHead.svelte';
+	import Info from '../../../ui/Info.svelte';
 
-    let activePageId = 1;
-    let installCode = "curl -L -O https://github.com --output RivETH.zip && unzip RivETH.zip -d temp && mv temp/RivETH-main/* . && rm -rf temp RivETH.zip";
-    let navigateCode = `cd RivETH
-npm install`;
+	const oneLinerCode = `curl -L https://temi-tade.github.io/RivETHDocs/install.sh | bash`;
 
-    const PAGES = [
-        { id: 0, name: "What is RivETH?", href: `${base}/docs` },
-        { id: 1, name: "Getting Started", href: `${base}/docs/getting-started` },
-        { id: 2, name: "Writing & Compiling", href: `${base}/docs/compiling` }
-    ];
+	const manualDownloadCode = `# Create and enter your workspace directory
+mkdir solidity-smart-contract-practice && cd solidity-smart-contract-practice
 
-    const REQUIREMENTS = [
-        {
-            header: "NodeJS",
-            details: "Required to run the Hardhat node and manage packages."
-        },
-        {
-            header: "VS Code Extensions",
-            details: "You need <strong>Live Server</strong> (to serve the UI) and a <strong>Solidity</strong> extension - preferably by Nomic Foundation (for syntax highlighting)."
-        },
-        {
-            header: "Terminal Access",
-            details: "Used for running the Hardhat node and the compilation shell scripts."
-        }
-    ];
+# Download and extract the latest RivETH codebase
+curl -L -O https://github.com/Temi-Tade/RivETH/archive/refs/heads/main.zip --output RivETH.zip && unzip RivETH.zip -d temp && mv temp/RivETH-main/* . && rm -rf temp RivETH.zip`;
+
+	const setupCode = `cd RivETH
+chmod +x setup
+./setup`;
+
+	const REQUIREMENTS = [
+		{
+			header: 'Node.js (LTS or Current)',
+			icon: 'ph:cpu-bold',
+			details:
+				'Required to run the local Hardhat network and manage project packages. Download from <a href="https://nodejs.org/" target="_blank" rel="noopener noreferrer">nodejs.org</a>.'
+		},
+		{
+			header: 'VS Code Extensions',
+			icon: 'ph:puzzle-piece-bold',
+			details:
+				'Install <strong>Solidity</strong> (by <em>Nomic Foundation</em>) and <strong>Live Server</strong> (by <em>Ritwick Dey</em>). Verify publisher names before installing.'
+		},
+		{
+			header: 'Terminal Access',
+			icon: 'ph:terminal-window-bold',
+			details:
+				'Used on macOS, Linux, or Windows (Git Bash) for running the setup script, Hardhat node, and compilation commands.'
+		}
+	];
 </script>
 
 <section>
-    <DocHeader>Getting Started</DocHeader>
+	<DocHeader>Getting Started</DocHeader>
 
-    <div>
-        <DocBody>
-            <p>Ready to build? Follow these steps to set up your local development environment with RivETH.</p>
-            
-            <DocSubHead>1. Prerequisites</DocSubHead>
-            <DocList items={REQUIREMENTS} />
+	<DocBody>
+		<p>
+			Follow these steps to initialize your local Ethereum workspace with RivETH, install the
+			Solidity compiler, and launch the browser dashboard.
+		</p>
 
-            <DocSubHead>2. Installation</DocSubHead>
-            <p>Open your terminal and run the following command to download and extract RivETH into your working directory:</p>
-            <CodeSnippet title="Terminal" code={installCode} />
+		<DocSubHead icon="ph:list-checks-bold">1. Prerequisites</DocSubHead>
+		<DocList items={REQUIREMENTS} />
 
-            <DocSubHead>3. Setup & Dependencies</DocSubHead>
-            <p>Navigate into the directory and install the necessary tools (Hardhat, Ethers.js, and the Solidity compiler):</p>
-            <CodeSnippet title="Terminal" code={navigateCode} />
+		<Info type="info" title="Automatic Toolchain Installation">
+			Both <code>solc</code> (Solidity compiler v0.8.36) and <code>hardhat</code> (local blockchain node
+			provider) are installed automatically alongside project dependencies when you run the setup script.
+		</Info>
 
-            <DocSubHead>4. Spin up the Node</DocSubHead>
-            <p>In your terminal, start the local Hardhat network. This spins up the local Blockchain node and provides you with 20 pre-funded test accounts:</p>
-            <CodeSnippet title="Terminal" code="npx hardhat node" />
+		<DocSubHead icon="ph:download-simple-bold">2. Download &amp; Initialize</DocSubHead>
+		<p>
+			You can install and initialize RivETH using the <strong>one-line installer</strong>, or run
+			the manual download and setup steps in your terminal (or Git Bash on Windows).
+		</p>
 
-            <Info type="info">
-                Keep this terminal window open! RivETH automatically connects to the node's RPC URL. If the node stops, your contracts and transactions cannot be loaded.
-            </Info>
+		<CodeSnippet title="Terminal — One-Line Installer" code={oneLinerCode} />
 
-            <DocSubHead>5. Launch the UI</DocSubHead>
-            <p>Open the project in VS Code and click <strong>Go Live</strong> on the bottom status bar (Live Server extension). This will open the RivETH dashboard (likely on port 5500) in your default browser.</p>
+		<p>Or download and extract RivETH manually into a new workspace directory:</p>
+		<CodeSnippet title="Terminal — Manual Download" code={manualDownloadCode} />
 
-            <DocImage
-                src="{base}/images/riveth-landing-page-post-install-and-setup.png"
-                caption="RivETH UI in the browser"
-            />
+		<DocSubHead icon="ph:gear-bold">3. Run the Setup Script</DocSubHead>
+		<p>
+			Navigate into the <code>RivETH</code> directory and run <code>./setup</code>. This downloads
+			the <code>solc</code> binary, runs <code>npm install</code>, and starts your local Hardhat
+			node with 20 pre-funded test accounts:
+		</p>
+		<CodeSnippet title="Terminal — Initialize & Start Node" code={setupCode} />
 
-            <Info type="info">
-                This documentation explains how to use RivETH to interact with smart contracts in the browser, it does not contain any tutorial on solidity, there are many fantastic resources out there that teach solidity.
-            </Info>
+		<Info type="warning" title="Keep the Node Terminal Running">
+			RivETH connects directly to your local Hardhat RPC (<code>127.0.0.1:8545</code>). Keep this
+			terminal session active while using the dashboard—if the node stops, contracts and state
+			cannot be loaded.
+		</Info>
 
-            <DocNavLinks
-                previousHref={activePageId === 0 ? PAGES[activePageId].href : PAGES[activePageId - 1].href}
-                nextHref={activePageId === PAGES.length ? PAGES[activePageId].href : PAGES[activePageId + 1].href}
-                previousTopic={activePageId === 0 ? '' : `(${PAGES[activePageId - 1].name})`}
-                nextTopic={activePageId === PAGES.length ? '' : `(${PAGES[activePageId + 1].name})`}
-            />
-        </DocBody>
-    </div>
+		<DocSubHead icon="ph:browser-bold">4. Launch Web App &amp; Block Explorer</DocSubHead>
+		<p>
+			Open the project folder in VS Code and start the <strong>Live Server</strong> extension (click
+			<strong>Go Live</strong> in the bottom status bar). This opens the RivETH dashboard interface directly
+			in your browser.
+		</p>
+
+		<DocImage
+			src="{base}/images/riveth-landing-page-post-install-and-setup.png"
+			caption="RivETH dashboard running in the browser after setup."
+		/>
+
+		<Info type="tip" title="About Solidity Knowledge">
+			This documentation covers how to compile, deploy, debug, and automate contracts using RivETH.
+			It assumes familiarity with basic Solidity syntax.
+		</Info>
+
+		<DocNavLinks />
+	</DocBody>
 </section>

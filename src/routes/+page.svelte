@@ -1,29 +1,29 @@
 <script lang="ts">
-    import { browser } from "$app/environment";
-	import Header from "../ui/Header.svelte";
-	import Landing from "../ui/Landing.svelte";
-	import ToTopButton from "../ui/ToTopButton.svelte";
+	import { browser } from '$app/environment';
+	import DocFooter from '../ui/DocFooter.svelte';
+	import Header from '../ui/Header.svelte';
+	import Landing from '../ui/Landing.svelte';
+	import ToTopButton from '../ui/ToTopButton.svelte';
 
-    let showScrollToTopButton: boolean = $state(false);
+	let showScrollToTopButton = $state(false);
 
-    if (browser) {
-        window.onscroll = function() {
-            if (window.scrollY > 100) {
-                showScrollToTopButton = true;
-            } else { 
-                showScrollToTopButton = false;
-            }
-        }
-    }
+	function handleScroll() {
+		if (browser) {
+			showScrollToTopButton = window.scrollY > 240;
+		}
+	}
 </script>
 
-<div>
-    <Header/>
-    <Landing/>
+<svelte:window onscroll={handleScroll} />
 
-    {#if showScrollToTopButton} 
-        <ToTopButton/>
-    {/if}
+<div class="flex min-h-screen flex-col">
+	<Header />
+	<main class="flex-1">
+		<Landing />
+	</main>
+	<DocFooter />
+
+	{#if showScrollToTopButton}
+		<ToTopButton />
+	{/if}
 </div>
-
-<!-- nav -->

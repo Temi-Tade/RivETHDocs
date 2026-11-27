@@ -1,93 +1,130 @@
-<script>
-    import { base } from "$app/paths";
-    import DocBody from "../../../ui/DocBody.svelte";
-	import DocImage from "../../../ui/DocImage.svelte";
-	import DocNavLinks from "../../../ui/DocNavLinks.svelte";
-    import DocSubHead from "../../../ui/DocSubHead.svelte";
-    import Info from "../../../ui/Info.svelte";
+<script lang="ts">
+	import { base } from '$app/paths';
+	import Icon from '@iconify/svelte';
+	import CopyButton from '../../../ui/CopyButton.svelte';
+	import DocBody from '../../../ui/DocBody.svelte';
+	import DocHeader from '../../../ui/DocHeader.svelte';
+	import DocImage from '../../../ui/DocImage.svelte';
+	import DocNavLinks from '../../../ui/DocNavLinks.svelte';
+	import DocSubHead from '../../../ui/DocSubHead.svelte';
+	import Info from '../../../ui/Info.svelte';
 
-    let activePageId = 9;
-
-    const PAGES = [
-        { id: 0, name: "What is RivETH?", href: `${base}/docs` },
-        { id: 1, name: "Getting Started", href: `${base}/docs/getting-started` },
-        { id: 2, name: "Writing & Compiling", href: `${base}/docs/compiling` },
-        { id: 3, name: "Interacting", href: `${base}/docs/interacting` },
-        { id: 4, name: "Other Features", href: `${base}/docs/other` },
-        { id: 5, name: "Redeploying a contract", href: `${base}/docs/redeployment` },
-        { id: 6, name: "Debugging", href: `${base}/docs/debugging` },
-        { id: 7, name: "Cross-contract calls", href: `${base}/docs/cross-contract-calls` },
-        { id: 8, name: "RivETHScan", href: `${base}/docs/rivethscan` },
-        { id: 9, name: "Injected Providers", href: `${base}/docs/injected-providers` },
-        { id: 10, name: "Updating RivETH", href: `${base}/docs/update` },
-    ];
+	const networkConfigText = `Network Name: Hardhat Local
+RPC URL: http://127.0.0.1:8545
+Chain ID: 31337
+Currency Symbol: ETH`;
 </script>
 
 <section>
-    <div>
-        <DocBody>
-            <DocSubHead>Testing with Injected Providers</DocSubHead>
-            <Info type="info">
-                The injected provider feature was added in v1.5.0.
-            </Info>
-            <p>
-                To bridge the gap between local development and a real-world user experience, RivETH supports <strong>Injected Providers</strong>. This allows you to use browser wallets like MetaMask as the signer for your transactions, rather than relying solely on the internal default Hardhat accounts.
-            </p>
+	<DocHeader>Injected Providers</DocHeader>
 
-            <DocImage
-                src="{base}/images/injected-provider.png"
-                caption="Connecting MetaMask to RivETH for testing with an injected provider."
-            />
+	<DocBody>
+		<p>
+			To test how your contracts behave with real browser signature prompts and gas dialogs, RivETH
+			supports <strong>Injected Web3 Providers</strong>—allowing you to seamlessly connect wallets
+			such as <strong>MetaMask</strong> or <strong>Frame</strong> alongside your local Hardhat provider.
+		</p>
 
-            <Info type="warning">
-                <strong>Internet Connection Required:</strong> While RivETH is designed to work fully offline after installation, you must be connected to the internet to use browser-based wallets (like MetaMask) as they require connectivity to initialize and sign.
-            </Info>
+		<DocImage
+			src="{base}/images/injected-provider.png"
+			caption="Connecting MetaMask to RivETH via an injected provider."
+		/>
 
-            <DocSubHead>1. Configuring your Wallet</DocSubHead>
-            <p>Before connecting to RivETH, your browser wallet must be configured to talk to your local Hardhat node. Use the following settings to add a Custom Network in MetaMask:</p>
-            
-            <div class="bg-[#123] p-4 rounded-lg border border-gray-700 my-4">
-                <ul class="space-y-1 text-sm font-mono text-[#fff]">
-                    <li><span>Network Name:</span> Hardhat Local</li>
-                    <li><span>RPC URL:</span> http://127.0.0.1:8545</li>
-                    <li><span>Chain ID:</span> 31337</li>
-                    <li><span>Currency Symbol:</span> ETH</li>
-                </ul>
-            </div>
+		<Info type="warning" title="Internet Connection Required for Browser Wallets">
+			While core RivETH features work fully offline after installation, browser wallet extensions
+			such as MetaMask require connectivity to initialize and prompt signatures.
+		</Info>
 
-            <p>Next, import a local account from your terminal into your wallet by copying a private key from the running <code>npx hardhat node</code> terminal and pasting it into the "Import Account" section of your wallet.</p>
+		<DocSubHead icon="ph:gear-bold">1. Configuring Your Wallet</DocSubHead>
+		<p>Add a custom network in MetaMask or Frame pointing to your running local Hardhat node:</p>
 
-            <DocSubHead>2. Connecting and Disconnecting</DocSubHead>
-            <p>RivETH makes toggling between internal and injected providers seamless via keyboard shortcuts:</p>
-            <ul class="list-disc ml-6 space-y-2 mb-4">
-                <li><strong>Connect:</strong> Press the <kbd class="px-2 py-1 rounded border border-gray-600 text-xs">I</kbd> key. This will trigger your browser wallet to request a connection. Once approved, your wallet address becomes the active signer.</li>
-                <li><strong>Disconnect:</strong> Press the <kbd class="px-2 py-1 rounded border border-gray-600 text-xs">I</kbd> key again while connected to revert back to internal RivETH accounts.</li>
-            </ul>
+		<div
+			class="my-5 overflow-hidden rounded-xl border border-slate-200 bg-[#0d1117] dark:border-slate-800"
+		>
+			<div
+				class="flex items-center justify-between border-b border-slate-800 bg-[#161b22] px-4 py-2.5"
+			>
+				<div class="flex items-center gap-2 text-xs font-medium text-slate-300">
+					<Icon icon="ph:globe-bold" class="h-4 w-4 text-blue-400" />
+					<span class="font-mono">Custom Network Settings</span>
+				</div>
+				<CopyButton textToCopy={networkConfigText} label="Copy" />
+			</div>
+			<dl class="grid grid-cols-1 gap-3 p-4 font-mono text-xs text-slate-200 sm:grid-cols-2">
+				<div>
+					<dt class="text-slate-400">Network Name</dt>
+					<dd class="mt-0.5 font-semibold text-white">Hardhat Local</dd>
+				</div>
+				<div>
+					<dt class="text-slate-400">RPC URL</dt>
+					<dd class="mt-0.5 font-semibold text-white">http://127.0.0.1:8545</dd>
+				</div>
+				<div>
+					<dt class="text-slate-400">Chain ID</dt>
+					<dd class="mt-0.5 font-semibold text-white tabular-nums">31337</dd>
+				</div>
+				<div>
+					<dt class="text-slate-400">Currency Symbol</dt>
+					<dd class="mt-0.5 font-semibold text-white">ETH</dd>
+				</div>
+			</dl>
+		</div>
 
-            <DocSubHead>3. Connection Status</DocSubHead>
-            <p>You can verify your connection status at a glance by looking at the small status indicator located to the left of the <strong>Accounts</strong> dropdown:</p>
-            
-            <ul class="list-none space-y-3 mb-6">
-                <li class="flex items-center gap-3">
-                    <span class="w-2 h-2 rounded-full bg-green-500"></span>
-                    <span><strong>Green:</strong> Injected Provider is active. Hover over the circle to view the connected account details.</span>
-                </li>
-                <li class="flex items-center gap-3">
-                    <span class="w-2 h-2 rounded-full bg-red-500"></span>
-                    <span><strong>Red:</strong> Disconnected. RivETH is using its internal development accounts.</span>
-                </li>
-            </ul>
+		<p>
+			Next, import a pre-funded test account into your wallet by copying one of the private keys
+			printed by <code>npx hardhat node</code> into your wallet's <strong>Import Account</strong>
+			panel.
+		</p>
 
-            <Info type="info">
-                <strong>Why use this?</strong> Testing with an injected provider allows you to verify how your contract handles gas limit prompts, signature requests, and network switching—scenarios that internal accounts cannot fully simulate.
-            </Info>
-        </DocBody>
+		<DocSubHead icon="ph:plug-bold">2. Connecting &amp; Disconnecting</DocSubHead>
+		<p>Toggle between internal Hardhat accounts and your injected wallet at any time:</p>
+		<ul class="my-4 list-disc space-y-2 pl-6 text-slate-700 dark:text-slate-300">
+			<li>
+				<strong>Connect:</strong> Press <kbd>I</kbd> to request a wallet connection. Once approved, your
+				browser wallet address becomes the active signer.
+			</li>
+			<li>
+				<strong>Disconnect:</strong> Press <kbd>I</kbd> again while connected to switch back to RivETH's
+				internal Hardhat accounts.
+			</li>
+		</ul>
 
-        <DocNavLinks
-            previousHref={activePageId === 0 ? PAGES[activePageId].href : PAGES[activePageId - 1].href}
-            nextHref={activePageId === PAGES.length - 1 ? PAGES[activePageId].href : PAGES[activePageId + 1].href}
-            previousTopic={activePageId === 0 ? '' : `(${PAGES[activePageId - 1].name})`}
-            nextTopic={activePageId === PAGES.length ? '' : `(${PAGES[activePageId + 1].name})`}
-        />
-    </div>
+		<DocSubHead icon="ph:check-circle-bold">3. Connection Status</DocSubHead>
+		<p>
+			Verify your active signer mode from the status indicator next to the <strong>Accounts</strong>
+			dropdown:
+		</p>
+
+		<ul
+			class="my-4 space-y-3 rounded-xl border border-slate-200 bg-slate-50/50 p-4 text-sm dark:border-slate-800 dark:bg-slate-900/40"
+		>
+			<li class="flex items-start gap-3">
+				<Icon
+					icon="ph:check-circle-bold"
+					class="mt-0.5 h-5 w-5 shrink-0 text-emerald-600 dark:text-emerald-400"
+				/>
+				<span>
+					<strong class="text-emerald-700 dark:text-emerald-400">Connected (Green):</strong>
+					Injected Provider is active. Hover the indicator to inspect connected account details.
+				</span>
+			</li>
+			<li class="flex items-start gap-3">
+				<Icon
+					icon="ph:x-circle-bold"
+					class="mt-0.5 h-5 w-5 shrink-0 text-red-600 dark:text-red-400"
+				/>
+				<span>
+					<strong class="text-red-700 dark:text-red-400">Disconnected (Red):</strong>
+					RivETH is using its internal Hardhat development accounts.
+				</span>
+			</li>
+		</ul>
+
+		<Info type="tip" title="Why Test With Injected Wallets?">
+			Testing through MetaMask or Frame verifies gas estimation prompts, user signature approvals,
+			and network mismatch handling that automated local signers do not surface.
+		</Info>
+
+		<DocNavLinks />
+	</DocBody>
 </section>

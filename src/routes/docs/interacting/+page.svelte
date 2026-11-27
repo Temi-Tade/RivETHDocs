@@ -1,104 +1,174 @@
-<script>
-    import DocBody from "../../../ui/DocBody.svelte";
-    import DocHeader from "../../../ui/DocHeader.svelte";
-    import DocList from "../../../ui/DocList.svelte";
-    import DocNavLinks from "../../../ui/DocNavLinks.svelte";
-    import DocSubHead from "../../../ui/DocSubHead.svelte";
-    import Info from "../../../ui/Info.svelte";
-    import { base } from "$app/paths";
-	import DocImage from "../../../ui/DocImage.svelte";
+<script lang="ts">
+	import { base } from '$app/paths';
+	import DocBody from '../../../ui/DocBody.svelte';
+	import DocHeader from '../../../ui/DocHeader.svelte';
+	import DocImage from '../../../ui/DocImage.svelte';
+	import DocList from '../../../ui/DocList.svelte';
+	import DocNavLinks from '../../../ui/DocNavLinks.svelte';
+	import DocSubHead from '../../../ui/DocSubHead.svelte';
+	import Info from '../../../ui/Info.svelte';
 
-    let activePageId = 3;
+	const CONSTRUCTOR_RULES = [
+		{
+			header: 'Single Constructor Input',
+			icon: 'ph:textbox-bold',
+			details:
+				'Constructors use a <strong>single input field</strong> regardless of how many parameters they accept.'
+		},
+		{
+			header: 'Comma-Separated Arguments',
+			icon: 'ph:brackets-curly-bold',
+			details:
+				'Separate multiple constructor arguments with a comma and a space, e.g. <code>"TokenName", "TKN", 18</code>.'
+		},
+		{
+			header: 'Strings, Bytes & Addresses in Constructors',
+			icon: 'ph:quotes-bold',
+			details:
+				'Wrap strings, bytes, and addresses in double quotes inside the constructor field, e.g. <code>"0x123..."</code>.'
+		},
+		{
+			header: 'Arrays',
+			icon: 'ph:brackets-square-bold',
+			details:
+				'Use square brackets with comma-separated elements, e.g. <code>["0xAbc","0xDef"]</code>.'
+		}
+	];
 
-    const PAGES = [
-        { id: 0, name: "What is RivETH?", href: `${base}/docs` },
-        { id: 1, name: "Getting Started", href: `${base}/docs/getting-started` },
-        { id: 2, name: "Writing & Compiling", href: `${base}/docs/compiling` },
-        { id: 3, name: "Interacting", href: `${base}/docs/interacting` },
-        { id: 4, name: "Other Features", href: `${base}/docs/other` }
-    ];
-
-    const CONSTRUCTOR_RULES = [
-        {
-            header: "Single Input Field",
-            details: "The constructor uses a <strong>single input field</strong> regardless of how many parameters it has."
-        },
-        {
-            header: "Parameter Formatting",
-            details: "Separate parameters with a <strong>comma and a space</strong>. Example: <code>\"TokenName\", \"TKN\", 18</code>"
-        },
-        {
-            header: "Quotes for Non-Numbers",
-            details: "Strings, Bytes, and Addresses <strong>must</strong> be wrapped in double quotes. Example: <code>\"0x123...\"</code>"
-        },
-        {
-            header: "Arrays",
-            details: "Use square brackets with elements separated by a <strong>comma only</strong>. Example: <code>[\"0xAbc\",\"0xDef\"]</code>"
-        }
-    ];
+	const SHORTCUTS = [
+		{ key: 'L', action: 'Load compiled contract ABI & bytecode' },
+		{ key: 'D', action: 'Deploy the loaded contract' },
+		{ key: 'C', action: 'Launch the ETH / Wei unit converter' },
+		{ key: 'A', action: 'Switch active Hardhat account' },
+		{ key: 'M', action: 'Open the RivETH main menu' },
+		{ key: 'E', action: 'Launch RivETHScan local block explorer' },
+		{ key: 'I', action: 'Connect or disconnect Injected Web3 Provider' }
+	];
 </script>
 
 <section>
-    <DocHeader>Interacting with a Contract</DocHeader>
+	<DocHeader>Interacting with a Contract</DocHeader>
 
-    <div>
-        <DocBody>
-            <p>RivETH provides a dynamic UI that adapts based on whether you are deploying a contract or calling its functions.</p>
+	<DocBody>
+		<p>
+			RivETH generates a live interaction interface directly from your compiled ABI—adapting
+			automatically between contract deployment and post-deployment function calls.
+		</p>
 
-            <DocSubHead>1. Loading the Contract</DocSubHead>
-            <p>Enter your <strong>Contract Name</strong> and click <strong>Load</strong>. RivETH fetches the ABI and Bytecode from your <code>artifacts/</code> folder. To refresh after a code change, simply click <strong>Load</strong> and <strong>Deploy</strong> again.</p>
-            <DocImage
-                src="{base}/images/riveth-load-contract.png"
-                caption="Load the compiled contract into the RivETH UI"
-            />
+		<DocSubHead icon="ph:upload-simple-bold">1. Loading the Contract</DocSubHead>
+		<p>
+			Enter your <strong>Contract Name</strong> and click <strong>Load</strong> (or press
+			<kbd>L</kbd>). RivETH fetches the ABI and bytecode from <code>artifacts/</code>. Whenever you
+			edit and recompile a contract, click <strong>Load</strong> again to pull the latest build.
+		</p>
 
-            <DocSubHead>2. Deployment & The Constructor</DocSubHead>
-            <p>If your contract has a constructor, RivETH provides <strong>one single input field</strong>. You must format your arguments manually here:</p>
-            <DocImage
-                src="{base}/images/riveth-pass-constructor.png"
-                caption="Pass and format constructor parameters"
-            />
-            
-            <DocList items={CONSTRUCTOR_RULES} />
+		<DocImage
+			src="{base}/images/riveth-load-contract.png"
+			caption="Load the compiled contract into the RivETH UI."
+		/>
 
-            <Info type="warning">
-                If the constructor has no parameters, the input field is automatically disabled.
-            </Info>
+		<DocSubHead icon="ph:rocket-bold">2. Deployment &amp; Constructor Parameters</DocSubHead>
+		<p>
+			If your contract defines a constructor, RivETH enables the constructor argument field prior to
+			deployment:
+		</p>
 
-            <DocSubHead>3. Interacting with Functions</DocSubHead>
-            <p>Once deployed, the UI generates buttons for every function in your contract. Unlike the constructor, <strong>each function parameter gets its own dedicated input field</strong> based on the Solidity code. The function parameters should be formatted in the same way as the constructor.</p>
-            <DocImage
-                src="{base}/images/riveth-tx-buttons.png"
-                caption="Each function has a button (lower left) that calls it when clicked. Transaction logs can be seen on the right hand side."
-            />
-            
-            <ul class="list-disc ml-6 space-y-2 mb-4">
-                <li><span class="text-blue-500 font-bold">Blue Buttons:</span> View/Pure functions (Reads state, no gas).</li>
-                <li><span class="text-orange-500 font-bold">Orange Buttons:</span> State-changing functions (Writes state, costs gas).</li>
-                <li><strong class="text-red-500">Red Buttons:</strong> Use the <strong>Value</strong> field to send Ether with the transaction.</li>
-            </ul>
+		<DocImage
+			src="{base}/images/riveth-pass-constructor.png"
+			caption="Pass constructor arguments before clicking Deploy."
+		/>
 
-            <DocSubHead>4. Account Selection</DocSubHead>
-            <p>Choose from the 20 pre-funded Hardhat accounts in the dropdown. RivETH tracks the address and current balance, allowing you to swap signers instantly for testing permissions or multi-user flows.</p>
-            <DocImage
-                src="{base}/images/riveth-default-accounts.png"
-                caption="Hardhat default accounts"
-            />
+		<DocList items={CONSTRUCTOR_RULES} />
 
-            <Info type="caution">
-                These accounts, and their private keys, are publicly known. Any funds sent to them on Mainnet or any other live network WILL BE LOST.
-            </Info>
+		<Info type="info" title="No Constructor Parameters">
+			If your contract has no constructor or accepts zero arguments, the constructor input field is
+			disabled automatically.
+		</Info>
 
-            <Info type="info">
-                <strong>Note: </strong> The selected account from the 'Accounts' dropdown will be the <code>msg.sender</code> for any transaction, you can test your contract with different signers by simply switching accounts and calling functions again. This will be particularly useful for testing permissions or multi-user flows in your contract.
-            </Info>
+		<DocSubHead icon="ph:sliders-bold">3. Calling Contract Functions</DocSubHead>
+		<p>
+			Once deployed, RivETH renders a button and dedicated parameter inputs for every function in
+			your contract. Function inputs are color-coded by Solidity state mutability:
+		</p>
 
-            <DocNavLinks
-                previousHref={activePageId === 0 ? PAGES[activePageId].href : PAGES[activePageId - 1].href}
-                nextHref={activePageId === PAGES.length ? PAGES[activePageId].href : PAGES[activePageId + 1].href}
-                previousTopic={activePageId === 0 ? '' : `(${PAGES[activePageId - 1].name})`}
-                nextTopic={activePageId === PAGES.length ? '' : `(${PAGES[activePageId + 1].name})`}
-            />
-        </DocBody>
-    </div>
+		<DocImage
+			src="{base}/images/riveth-tx-buttons.png"
+			caption="Color-coded function buttons (left) and live transaction output logs (right)."
+		/>
+
+		<ul
+			class="my-4 space-y-2.5 rounded-xl border border-slate-200 bg-slate-50/50 p-4 text-sm dark:border-slate-800 dark:bg-slate-900/40"
+		>
+			<li class="flex items-center gap-3">
+				<span class="h-3 w-3 shrink-0 rounded-sm bg-blue-500"></span>
+				<span
+					><strong class="text-blue-600 dark:text-blue-400">Blue Buttons:</strong> Non-payable
+					<code>view</code>
+					or <code>pure</code> functions (read state, zero gas).</span
+				>
+			</li>
+			<li class="flex items-center gap-3">
+				<span class="h-3 w-3 shrink-0 rounded-sm bg-amber-500"></span>
+				<span
+					><strong class="text-amber-600 dark:text-amber-400">Orange Buttons:</strong> State-changing
+					functions (write state, consumes gas).</span
+				>
+			</li>
+			<li class="flex items-center gap-3">
+				<span class="h-3 w-3 shrink-0 rounded-sm bg-red-500"></span>
+				<span
+					><strong class="text-red-600 dark:text-red-400">Red Buttons:</strong> <code>payable</code>
+					functions — use the <strong>Value</strong> field to attach ETH.</span
+				>
+			</li>
+		</ul>
+
+		<Info type="tip" title="v1.6.0+ Parameter Input Improvement">
+			As of RivETH <strong>v1.6.0</strong>, individual function parameter inputs no longer require
+			wrapping strings, addresses, or bytes in double quotes before calling transactions.
+		</Info>
+
+		<DocSubHead icon="ph:users-bold">4. Account Selection</DocSubHead>
+		<p>
+			Select any of the 20 pre-funded Hardhat accounts from the <strong>Accounts</strong> dropdown.
+			RivETH tracks each address and live ETH balance so you can switch <code>msg.sender</code>
+			signers instantaneously when testing role-based permissions.
+		</p>
+
+		<DocImage
+			src="{base}/images/riveth-default-accounts.png"
+			caption="Default Hardhat test accounts in the RivETH dropdown."
+		/>
+
+		<Info type="caution" title="Publicly Known Test Keys">
+			Default Hardhat accounts and their private keys are publicly documented. Never send real funds
+			to these addresses on Ethereum Mainnet or public networks.
+		</Info>
+
+		<DocSubHead icon="ph:keyboard-bold">5. Keyboard Shortcuts</DocSubHead>
+		<p>Navigate the dashboard rapidly without leaving your keyboard:</p>
+
+		<div class="my-4 overflow-hidden rounded-xl border border-slate-200 dark:border-slate-800">
+			<table class="w-full text-left text-sm">
+				<thead
+					class="border-b border-slate-200 bg-slate-50 text-xs font-semibold text-slate-600 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-400"
+				>
+					<tr>
+						<th class="px-4 py-2.5">Shortcut</th>
+						<th class="px-4 py-2.5">Action</th>
+					</tr>
+				</thead>
+				<tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+					{#each SHORTCUTS as sc (sc.key)}
+						<tr class="bg-white dark:bg-[#0b101b]">
+							<td class="px-4 py-2.5"><kbd>{sc.key}</kbd></td>
+							<td class="px-4 py-2.5 text-slate-700 dark:text-slate-300">{sc.action}</td>
+						</tr>
+					{/each}
+				</tbody>
+			</table>
+		</div>
+
+		<DocNavLinks />
+	</DocBody>
 </section>

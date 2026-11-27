@@ -1,4 +1,4 @@
 export default interface AboutType {
-    id: number,
-    label: string,
+	id: number;
+	label: string;
 }

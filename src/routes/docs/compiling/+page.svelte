@@ -1,78 +1,82 @@
-<script>
-    import DocBody from "../../../ui/DocBody.svelte";
-    import DocHeader from "../../../ui/DocHeader.svelte";
-    import DocList from "../../../ui/DocList.svelte";
-    import DocNavLinks from "../../../ui/DocNavLinks.svelte";
-    import DocSubHead from "../../../ui/DocSubHead.svelte";
-    import Info from "../../../ui/Info.svelte";
-    import { base } from "$app/paths";
-	import CodeSnippet from "../../../ui/CodeSnippet.svelte";
+<script lang="ts">
+	import CodeSnippet from '../../../ui/CodeSnippet.svelte';
+	import DocBody from '../../../ui/DocBody.svelte';
+	import DocHeader from '../../../ui/DocHeader.svelte';
+	import DocList from '../../../ui/DocList.svelte';
+	import DocNavLinks from '../../../ui/DocNavLinks.svelte';
+	import DocSubHead from '../../../ui/DocSubHead.svelte';
+	import Info from '../../../ui/Info.svelte';
 
-    let activePageId = 2;
+	const COMPILATION_STEPS = [
+		{
+			header: 'Shell Script',
+			icon: 'ph:terminal-bold',
+			details:
+				'Run <code>./compile [FILE_NAME]</code> (omit the <code>.sol</code> extension) to invoke <code>solc</code> and generate artifacts.'
+		},
+		{
+			header: 'Make Shortcut',
+			icon: 'ph:lightning-bold',
+			details:
+				'Alternatively run <code>make [FILE_NAME]</code> (omit <code>.sol</code>) for the exact same compilation pipeline.'
+		},
+		{
+			header: 'Automatic Artifacts',
+			icon: 'ph:folder-open-bold',
+			details:
+				'The compiler writes <code>.abi</code> and <code>.bin</code> files into <code>artifacts/</code>. Do not manually edit or write files in this directory.'
+		}
+	];
 
-    const PAGES = [
-        { id: 0, name: "What is RivETH?", href: `${base}/docs` },
-        { id: 1, name: "Getting Started", href: `${base}/docs/getting-started` },
-        { id: 2, name: "Writing & Compiling", href: `${base}/docs/compiling` },
-        { id: 3, name: "Interacting", href: `${base}/docs/interacting` }
-    ];
-
-    const COMPILATION_STEPS = [
-        {
-            header: "The Shell Script",
-            details: "Use <code>./compile [FileName]</code> (omit the .sol). This invokes the Solidity compiler (solc) to generate the necessary artifacts."
-        },
-        {
-            header: "The Make Shortcut",
-            details: "Alternatively, use <code>make [FileName]</code> (omit the .sol). It’s a faster way to trigger the same compilation logic."
-        },
-        {
-            header: "Artifact Generation",
-            details: "The compiler automatically writes ABI and BIN files to the <code>artifacts/</code> folder. <strong>Do not edit these manually.</strong>"
-        }
-    ];
-
-    let compileCode = `Method 1: Using the shell script
+	const compileCode = `# Method 1: Using the compile script (omit .sol)
 ./compile MyContract
 
-# Method 2: Using the Makefile shortcut
-make MyContract`
+# Method 2: Using the Makefile shortcut (omit .sol)
+make MyContract`;
 </script>
 
 <section>
-    <DocHeader>Writing & Compiling</DocHeader>
+	<DocHeader>Writing &amp; Compiling</DocHeader>
 
-    <div>
-        <DocBody>
-            <p>RivETH follows a strict 'Naming Convention' to ensure the browser can correctly fetch your contract's ABI and bytecode.</p>
+	<DocBody>
+		<p>
+			RivETH follows a strict naming convention so the browser UI can automatically locate and load
+			your contract's ABI and bytecode from the local workspace.
+		</p>
 
-            <DocSubHead>1. Writing your Contract</DocSubHead>
-            <p>Place your Solidity files in the <code>contracts/</code> folder. To ensure RivETH can load them, follow this rule:</p>
+		<DocSubHead icon="ph:file-code-bold">1. Writing Your Contract</DocSubHead>
+		<p>
+			Save your Solidity source files inside the <code>contracts/</code> directory. Sample contracts are
+			included there for testing and learning.
+		</p>
 
-            <Info type="caution">
-                Pre-written solidity smart contracts are in the <code class="!bg-[transparent]">contracts/</code> folder. Note that these contracts have not been audited and are not to be used in production.
-            </Info>
-            
-            <Info type="warning">
-                The <strong>Filename</strong> and the <strong>Contract Name</strong> must match exactly. 
-                <br/>Example: <code class="!bg-[transparent]">MyContract.sol</code> should contain <code class="!bg-[transparent]">contract MyContract {'{...}'}</code>.
-            </Info>
+		<Info type="warning" title="Filename & Contract Name Must Match">
+			Your file name should match the primary contract name inside it. For example,
+			<code>MyContract.sol</code> should define <code>contract MyContract {'{ ... }'}</code>.
+		</Info>
 
-            <DocSubHead>2. Compiling the Code</DocSubHead>
-            <p>Open a separate terminal window (while your Hardhat node is running) and run the compilation command:</p>
+		<Info type="caution" title="Sample Contracts">
+			The pre-written Solidity contracts in <code>contracts/</code> are for testing and learning only.
+			They are unaudited and must not be used in production.
+		</Info>
 
-            <CodeSnippet code={compileCode} title="Compilation Commands" />
-            <DocList items={COMPILATION_STEPS} />
+		<DocSubHead icon="ph:hammer-bold">2. Compiling Contracts</DocSubHead>
+		<p>
+			In a <strong>separate terminal window</strong> inside your project directory (while your
+			Hardhat node keeps running), compile your contract without including the <code>.sol</code>
+			extension:
+		</p>
 
-            <DocSubHead>3. Verification</DocSubHead>
-            <p>After running the command, check your <code>artifacts/</code> folder. You should see .abi and .bin files named after your contract. These files contain the ABI and Bytecode that the RivETH UI will fetch.</p>
+		<CodeSnippet code={compileCode} title="Terminal — Compile Contract" />
+		<DocList items={COMPILATION_STEPS} />
 
-            <DocNavLinks
-                previousHref={activePageId === 0 ? PAGES[activePageId].href : PAGES[activePageId - 1].href}
-                nextHref={activePageId === PAGES.length ? PAGES[activePageId].href : PAGES[activePageId + 1].href}
-                previousTopic={activePageId === 0 ? '' : `(${PAGES[activePageId - 1].name})`}
-                nextTopic={activePageId === PAGES.length ? '' : `(${PAGES[activePageId + 1].name})`}
-            />
-        </DocBody>
-    </div>
+		<DocSubHead icon="ph:check-circle-bold">3. Verifying Artifacts</DocSubHead>
+		<p>
+			After compiling, open the <code>artifacts/</code> folder to confirm <code>.abi</code> and
+			<code>.bin</code> files matching your contract name were generated. RivETH reads these files directly
+			when you load a contract in the UI.
+		</p>
+
+		<DocNavLinks />
+	</DocBody>
 </section>

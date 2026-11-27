@@ -1,31 +1,39 @@
 <script lang="ts">
-	import Icon from "@iconify/svelte";
+	import Icon from '@iconify/svelte';
 
-    let showCopySuccess = $state(false);
-    let { textToCopy } = $props();
+	let {
+		textToCopy,
+		label = 'Copy'
+	}: {
+		textToCopy: string;
+		label?: string;
+	} = $props();
 
-    function handleCopy() {
-        navigator.clipboard.writeText(textToCopy)
-        .then(() => {
-            showCopySuccess = true;
-            setTimeout(() => {
-                showCopySuccess = false;
-            }, 2000)
-        })
-    }
+	let showCopySuccess = $state(false);
 
+	async function handleCopy() {
+		try {
+			await navigator.clipboard.writeText(textToCopy);
+			showCopySuccess = true;
+			setTimeout(() => {
+				showCopySuccess = false;
+			}, 2000);
+		} catch {
+			// Ignore clipboard permission errors
+		}
+	}
 </script>
 
-<div class="w-5 h-5 flex items-center justify-center fixed right-4 shadow-lg bg-[#eeec] rounded-md p-3 md:static md:bg-transparent" title="Copy to clipboard">
-    <button
-        class="!bg-[transparent] !p-0 md:mx-1"
-        onclick={handleCopy}>
-        <svg width="20" height="20" viewBox="0 0 10 10">
-            {#if !showCopySuccess}
-                <Icon icon='ph:copy' font-size='10px' class='text-[#333]'/>
-            {:else} 
-                <path d="M2 5 L4 7 L8 3" stroke="green" fill="none" stroke-width="1.125"/>
-            {/if}
-        </svg>
-    </button>
-</div>
+<button
+	type="button"
+	onclick={handleCopy}
+	title="Copy to clipboard"
+	aria-label="Copy to clipboard"
+	class="inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-md border border-slate-700 bg-slate-800 px-2.5 py-1.5 text-xs font-medium text-slate-200 transition-colors duration-150 hover:border-slate-600 hover:bg-slate-700 hover:text-white"
+>
+	<Icon
+		icon={showCopySuccess ? 'ph:check-bold' : 'ph:copy-bold'}
+		class="h-3.5 w-3.5 {showCopySuccess ? 'text-emerald-400' : ''}"
+	/>
+	<span>{showCopySuccess ? 'Copied' : label}</span>
+</button>
