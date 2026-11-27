@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta
+			name="description"
+			content="Official documentation for RivETH — a local, web-based, open-source Ethereum smart contract development toolkit featuring RivETHScan, automated .riveth workflows, and multi-tab orchestration."
+		/>
+		<meta property="og:title" content="RivETH Documentation" />
+		<meta
+			property="og:description"
+			content="Compile, deploy, debug, and automate Ethereum smart contracts locally in your browser with RivETH."
+		/>
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
+		<link
+			rel="stylesheet"
+			href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+		/>
+		<title>RivETH Docs — Local Ethereum Smart Contract Toolkit</title>
+		<script>
+			(function () {
+				try {
+					var desc = Object.getOwnPropertyDescriptor(window, 'fetch');
+					if (desc && desc.get && !desc.set && desc.configurable) {
+						var currentFetch = window.fetch;
+						Object.defineProperty(window, 'fetch', {
+							configurable: true,
+							enumerable: true,
+							get: function () {
+								return currentFetch;
+							},
+							set: function (next) {
+								currentFetch = next;
+							}
+						});
+					}
+				} catch (e) {}
+				try {
+					var stored = localStorage.getItem('riveth-theme') || 'device';
+					var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+					var isDark = stored === 'dark' || (stored === 'device' && prefersDark);
+					if (isDark) {
+						document.documentElement.classList.add('dark');
+					} else {
+						document.documentElement.classList.remove('dark');
+					}
+				} catch (e) {}
+			})();
+		</script>
+		<link href="/RivETHDocs/_app/immutable/entry/start.CdHEb0dL.js" rel="modulepreload">
+		<link href="/RivETHDocs/_app/immutable/chunks/CjrzjpNk.js" rel="modulepreload">
+		<link href="/RivETHDocs/_app/immutable/chunks/BrYBDELv.js" rel="modulepreload">
+		<link href="/RivETHDocs/_app/immutable/chunks/CZeS-e1i.js" rel="modulepreload">
+		<link href="/RivETHDocs/_app/immutable/entry/app.CkzJwz8v.js" rel="modulepreload">
+		<link href="/RivETHDocs/_app/immutable/chunks/DZs7Sa-x.js" rel="modulepreload">
+		<link href="/RivETHDocs/_app/immutable/chunks/BsBib2KC.js" rel="modulepreload">
+		<link href="/RivETHDocs/_app/immutable/chunks/CV1ZP4px.js" rel="modulepreload">
+		<link href="/RivETHDocs/_app/immutable/chunks/DOr2XSTe.js" rel="modulepreload">
+		<link href="/RivETHDocs/_app/immutable/chunks/L-WB59Nf.js" rel="modulepreload">
+		<link href="/RivETHDocs/_app/immutable/nodes/0.Cslit_7h.js" rel="modulepreload">
+		<link href="/RivETHDocs/_app/immutable/chunks/DHqM8mZK.js" rel="modulepreload">
+		<link href="/RivETHDocs/_app/immutable/chunks/BvUZ9uqH.js" rel="modulepreload">
+		<link href="/RivETHDocs/_app/immutable/chunks/Bq8Foek8.js" rel="modulepreload">
+		
+		<link href="/RivETHDocs/_app/immutable/assets/0.CNi17mhZ.css" rel="stylesheet">
+	</head>
+	<body
+		data-sveltekit-preload-data="hover"
+		class="bg-white text-slate-900 antialiased selection:bg-blue-600 selection:text-white dark:bg-[#090d16] dark:text-slate-100 dark:selection:bg-blue-500"
+	>
+		<div style="display: contents">
+			<script>
+				{
+					__sveltekit_n5qmz8 = {
+						base: "/RivETHDocs",
+						assets: "/RivETHDocs"
+					};
+
+					const element = document.currentScript.parentElement;
+
+					Promise.all([
+						import("/RivETHDocs/_app/immutable/entry/start.CdHEb0dL.js"),
+						import("/RivETHDocs/_app/immutable/entry/app.CkzJwz8v.js")
+					]).then(([kit, app]) => {
+						kit.start(app, element);
+					});
+				}
+			</script>
+		</div>
+	</body>
+</html>

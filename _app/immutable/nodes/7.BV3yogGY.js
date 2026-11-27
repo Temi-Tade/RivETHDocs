@@ -1,0 +1,21 @@
+import{a,t as m,f as l}from"../chunks/BsBib2KC.js";import"../chunks/DhEvcHNV.js";import{w as d,n as e,O as o,l as q,N as T,x as n,z as A,g as H}from"../chunks/CjrzjpNk.js";import{s as $}from"../chunks/DZs7Sa-x.js";import{e as B}from"../chunks/CSwBndco.js";import{b as F}from"../chunks/BrYBDELv.js";import{C as G}from"../chunks/CTipEcyA.js";import{D as M,a as W,b as k,c as J}from"../chunks/HFFKNOdE.js";import{D as z}from"../chunks/Bf01e5eq.js";import{I as L}from"../chunks/PZkXGWn8.js";var U=l(`If a transaction fails during <em>Gas Estimation</em>, RivETH blocks the broadcast before it
+			reaches the chain. In that case, your terminal logs an <code>eth_estimateGas</code> error rather
+			than a mined transaction trace—inspect your function parameters and active signer to see why the
+			EVM expects a revert.`,1),V=l('<tr class="bg-white dark:bg-[#0b101b]"><td class="px-4 py-2.5 font-mono text-xs font-semibold text-blue-600 dark:text-blue-400"> </td><td class="px-4 py-2.5 text-slate-700 dark:text-slate-300"> </td></tr>'),j=l(`<p>While RivETH provides the interactive browser UI, the terminal running your local Hardhat node
+			is your primary source of truth. Whenever a transaction reverts, the terminal prints the full <strong>stack trace</strong> and exact <strong>revert reason</strong>.</p> <!> <!> <p>Permission checks are one of the most common causes of transaction reverts. When testing
+			multi-role contracts (such as those using <code>Ownable</code>), switching signers in RivETH
+			and watching the Hardhat logs exposes identity mismatches immediately.</p> <!> <p>Each transaction initiated in RivETH prints a detailed trace in the node terminal:</p> <ul class="my-4 list-disc space-y-2 pl-6 text-slate-700 dark:text-slate-300"><li><strong>Transaction Hash:</strong> The unique identifier for the mined or reverted call.</li> <li><strong>From / To:</strong> The active <code>msg.sender</code> signer and target contract address.</li> <li><strong>Revert Reason:</strong> String messages such as <code>"Caller is not owner"</code>,
+				custom Solidity errors, or failing <code>assert</code> conditions.</li></ul> <!> <!> <p>Every interaction in the RivETH dashboard maps directly to a JSON-RPC request in your local
+			Hardhat terminal:</p> <div class="my-4 overflow-hidden rounded-xl border border-slate-200 dark:border-slate-800"><table class="w-full text-left text-sm"><thead class="border-b border-slate-200 bg-slate-50 text-xs font-semibold text-slate-600 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-400"><tr><th class="px-4 py-2.5">RPC Method</th><th class="px-4 py-2.5">RivETH Trigger</th></tr></thead><tbody class="divide-y divide-slate-200 dark:divide-slate-800"></tbody></table></div> <!>`,1),K=l("<section><!> <!></section>");function ne(R){const C=`// Tab 1: Deploy as the first signer (0xf39F...2266)
+contract Protected {
+    address public owner;
+
+    constructor() {
+        owner = msg.sender;
+    }
+
+    function secureAction() external {
+        // Reverts if called by a different signer (e.g. 0x7099...79C8)
+        require(msg.sender == owner, "Caller is not owner");
+    }
+}`,E=[{method:"eth_call",trigger:"Triggered by blue read-only (view / pure) buttons"},{method:"eth_sendTransaction",trigger:"Triggered by orange and red state-changing buttons"},{method:"eth_getBalance",trigger:"Triggered when switching or refreshing accounts"}];var c=K(),p=d(c);M(p,{children:(h,P)=>{o();var i=m("Debugging with Hardhat");a(h,i)},$$slots:{default:!0}});var D=e(p,2);W(D,{children:(h,P)=>{var i=j(),v=e(q(i),2);z(v,{get src(){return`${F??""}/images/riveth-node-logs.png`},caption:"Hardhat terminal logs showing a 'Caller is not owner' revert."});var u=e(v,2);k(u,{icon:"ph:shield-check-bold",children:(t,s)=>{o();var r=m("Access-Based Debugging");a(t,r)}});var b=e(u,4);G(b,{title:"AccessControl.sol",code:C});var f=e(b,6);L(f,{type:"warning",title:"Gas Estimation Failures",children:(t,s)=>{o();var r=U();o(4),a(t,r)},$$slots:{default:!0}});var x=e(f,2);k(x,{icon:"ph:plugs-connected-bold",children:(t,s)=>{o();var r=m("The JSON-RPC Handshake");a(t,r)}});var g=e(x,4),y=d(g),_=e(d(y));B(_,5,()=>E,t=>t.method,(t,s)=>{var r=V(),w=d(r),I=T(w,!0),O=e(w),N=T(O,!0);n(r),A(()=>{$(I,H(s).method),$(N,H(s).trigger)}),a(t,r)}),n(_),n(y),n(g);var S=e(g,2);J(S,{}),a(h,i)}}),n(c),a(R,c)}export{ne as component};
