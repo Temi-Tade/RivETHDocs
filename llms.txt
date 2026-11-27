@@ -1,0 +1,39 @@
+# RivETH Documentation
+
+> A local, web-based, open-source Ethereum smart contract development toolkit featuring the RivETHScan block explorer, automated `.riveth` workflow scripting, and multi-tab orchestration (v1.7.4).
+
+RivETH removes heavy CLI boilerplate for Solidity developers by pairing a local Hardhat blockchain node (`127.0.0.1:8545`, Chain ID `31337`, `solc` v0.8.36) with a browser dashboard served via VS Code Live Server. Listed on the [Alchemy dApp Store](https://www.alchemy.com/dapps/riveth) and hosted on [GitHub](https://github.com/Temi-Tade/RivETH).
+
+## Quick Install
+
+One-line installer:
+```bash
+curl -L https://temi-tade.github.io/RivETHDocs/install.sh | bash
+```
+
+Manual setup:
+```bash
+mkdir solidity-smart-contract-practice && cd solidity-smart-contract-practice
+curl -L -O https://github.com/Temi-Tade/RivETH/archive/refs/heads/main.zip --output RivETH.zip && unzip RivETH.zip -d temp && mv temp/RivETH-main/* . && rm -rf temp RivETH.zip
+cd RivETH && chmod +x setup && ./setup
+```
+
+## Documentation Pages
+
+- [Home](https://temi-tade.github.io/RivETHDocs/): Toolkit overview, quick install, and interactive UI preview.
+- [What is RivETH?](https://temi-tade.github.io/RivETHDocs/docs): Core architecture, capabilities, and prototyping scope.
+- [Getting Started](https://temi-tade.github.io/RivETHDocs/docs/getting-started): Prerequisites (Node.js, VS Code Solidity & Live Server), setup script, and Hardhat launch.
+- [Writing & Compiling](https://temi-tade.github.io/RivETHDocs/docs/compiling): Contract naming rules (`MyContract.sol` -> `contract MyContract`), `./compile`, `make`, and `artifacts/`.
+- [Interacting](https://temi-tade.github.io/RivETHDocs/docs/interacting): Loading ABIs, constructors, color-coded mutability buttons, 20 Hardhat accounts, and keyboard shortcuts (`L`, `D`, `C`, `A`, `M`, `E`, `I`).
+- [Other Features](https://temi-tade.github.io/RivETHDocs/docs/other): Directory of advanced tools.
+- [Redeploying a Contract](https://temi-tade.github.io/RivETHDocs/docs/redeployment): Rapid fix-to-test loop using live ABI reload without page refresh.
+- [Debugging](https://temi-tade.github.io/RivETHDocs/docs/debugging): Hardhat terminal revert traces, `eth_estimateGas` checks, and JSON-RPC logs.
+- [Cross-Contract Calls](https://temi-tade.github.io/RivETHDocs/docs/cross-contract-calls): Multi-tab orchestration across contracts sharing `127.0.0.1:8545`.
+- [RivETHScan](https://temi-tade.github.io/RivETHDocs/docs/rivethscan): Built-in local block explorer and calldata decoder (`[E]` shortcut).
+- [Automated Workflows (.riveth)](https://temi-tade.github.io/RivETHDocs/docs/workflows): Declarative `.riveth` scripting format (`RivETH => workflow<=`) for automated contract tests.
+- [Injected Providers](https://temi-tade.github.io/RivETHDocs/docs/injected-providers): Connecting MetaMask or Frame wallets to Hardhat Local (Chain ID `31337`, `[I]` shortcut).
+- [Updating RivETH](https://temi-tade.github.io/RivETHDocs/docs/update): Syncing via `make update` or `./UpdateRivETH` and contributing guidelines.
+
+## Full Machine-Readable Reference
+
+- [llms-full.txt](https://temi-tade.github.io/RivETHDocs/llms-full.txt): Complete plain-text Markdown documentation for AI agents.

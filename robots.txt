@@ -1,3 +1,40 @@
-# allow crawling everything by default
+# Search Engine & AI Agent Crawling Policy for RivETH Docs
 User-agent: *
-Disallow:
+Allow: /
+
+# Major Search Engines
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+# AI Agents & LLM Crawlers
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+Sitemap: https://temi-tade.github.io/RivETHDocs/sitemap.xml
+# AI Agent Markdown Documentation:
+# https://temi-tade.github.io/RivETHDocs/llms.txt
+# https://temi-tade.github.io/RivETHDocs/llms-full.txt
