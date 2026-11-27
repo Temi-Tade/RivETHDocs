@@ -4,6 +4,7 @@
 	import { onMount } from 'svelte';
 	import { registerIcons } from '$lib/icons';
 	import { themeManager } from '$lib/theme.svelte';
+	import SeoHead from '../ui/SeoHead.svelte';
 
 	registerIcons();
 
@@ -13,6 +14,8 @@
 		themeManager.init();
 	});
 </script>
+
+<SeoHead />
 
 <svelte:head>
 	<link rel="icon" href="{base}/images/RivETH.png" />
